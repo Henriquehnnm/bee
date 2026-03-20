@@ -1,0 +1,20 @@
+# Bee
+## Bee Warning Fixes
+
+Fixes:
+  ☐ Tratamento de erros no @src/reader.rs
+    ✔ Substituir expect e unwrap por um tratamento robusto, porém ainda de baixo nível. @done(26-03-20 12:44)
+    ☐ Lidar com a possibilidade remota de um `/proc/meminfo` vasio, e retornar erro evitando panic.
+
+  ☐ Melhorar a lógica para sistemas que não possuem Swap ativado (evitar panic por divisão por 0 e calculos inconsistentes)
+
+  ☐ Refatoração da UI:
+    ☐ Remover a dependencia da lib `tabled` no código final a chegada do Alpha
+    ☐ Implementar o output manual usando `println!`. (Não vejo a nessesidáde de se usar `stdout().lock`, pois não é uma ferramenta crítica)
+    ☐ Criar uma função para centrálisar a lógica de padding e cores, para evitar repetição e melhorar a DX para implementação de diferentes outputs.
+  
+  ☐  Tratar possíveis casos de `NaN` e afins ao converter `f64` (porcentágem) para `u8` no cálculo de cores.
+
+  ☐ Avaliar a troca de `fs::read_to_string` por `BufReader` para ler `/proc/meminfo` linha por linha, evitando alocar todo arquivo na memória, e parar o loop ao obter todas as informações nessesárias. (Provávelmente não haverá a troca.)
+
+  ☐ Definir a especificação da linguagem de saída extruturada para scripts. Se JSON, ou alguma alternativa.
